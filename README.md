@@ -100,3 +100,16 @@ cancelable loading; it is not an out-of-core model tracing implementation.
 The connected-edit option now covers supported ResNet/BERT/ViT architecture
 rules as well as Sequential containers. Their proposed changes remain visible
 in Preview before Commit.
+
+
+### Runtime trace
+
+From Explore, choose **Follow execution trace**, or open the built-in
+**Runtime** tab. Step, scrub or replay one recorded forward pass. You can
+limit the order to the focused module and descendants or jump to any
+operation in the whole model. Every recorded input and output can be
+selected; captured tensors show the existing bounded heatmap and
+statistics. Follow a producer or consumer to jump to that exact operation,
+including across module boundaries. The dependency graph follows the same
+cursor. No model-specific adapter, checkpoint download or extra run is
+needed; a trace without captured values still exposes shapes and links.
