@@ -53,3 +53,25 @@
 .checkpoint-panel h3{margin-top:0}.checkpoint-panel p{max-width:75ch;line-height:1.6}.checkpoint-panel label{display:flex;align-items:center;gap:8px}.checkpoint-panel [role=alert]{color:#ae2636}
 
 .batch-editor{padding:12px 0}.batch-row{display:flex;flex-wrap:wrap;gap:12px;border:1px solid var(--border,#ccd3db);border-radius:8px;margin:12px 0;padding:12px}.batch-row label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:130px}.batch-row select,.batch-row input{max-width:100%;min-width:0;width:100%}.batch-row button{align-self:end}.edit-plan{padding:10px 14px;border-left:3px solid #087f8c;background:#087f8c10}.edit-plan p{margin:6px 0}
+
+/* A single trace cursor drives the step controls, evidence and graph. */
+.trace-chooser,.trace-step-overview {display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.trace-chooser label {display:grid;gap:5px;min-width:0;flex:1 1 210px}
+.trace-chooser select {width:100%;min-width:0;text-overflow:ellipsis}
+.runtime-trace-step {margin:14px 0;padding:14px;border:1px solid #63818d66;border-radius:12px;min-width:0}
+.trace-step-overview h3 {overflow-wrap:anywhere;margin:4px 0 12px;font:600 1.05rem ui-monospace,monospace}
+.trace-step-io {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trace-step-io section,.trace-selected-tensor {padding:10px;border:1px solid #63818d66;border-radius:9px;min-width:0}
+.trace-step-io section.flow-stage-active {border-color:#009889}
+.trace-step-io h4,.trace-selected-tensor h4 {margin:0 0 8px}
+.trace-step-io button {display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;width:100%;min-width:0;text-align:left;margin:4px 0;overflow-wrap:anywhere}
+.trace-step-io button[aria-pressed="true"] {border-color:#00a18e;box-shadow:inset 3px 0 #00a18e}
+.trace-selected-tensor {margin-top:10px}
+.trace-selected-tensor .tensor-sample {max-width:600px}
+.trace-dependencies {display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;margin:12px 0 0}
+.trace-dependencies dd {margin:0;display:flex;flex-wrap:wrap;gap:5px;overflow-wrap:anywhere}
+.trace-dependencies button {max-width:100%;overflow-wrap:anywhere;text-align:left}
+@media(max-width:520px) {
+ .trace-step-io,.trace-dependencies {grid-template-columns:minmax(0,1fr)}
+ .trace-step-io section,.runtime-trace-step {padding:8px}
+}

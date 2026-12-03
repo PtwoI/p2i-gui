@@ -1,8 +1,8 @@
 import type {IR,Operation} from './types/model';
 export interface Execution {operation:Operation; playing:boolean; phase:number}
 /** Only dispatched operations supply an execution order. Export/FX are not playback. */
-export function executionOrder(ir:IR,subtree:Set<string>):Operation[]{
- return ir.operations.filter(o=>o.graph==='runtime'&&o.executed&&subtree.has(o.parent_module_id??'')).sort((a,b)=>a.sequence-b.sequence);
+export function executionOrder(ir:IR,subtree:Set<string>,includeUnscoped=false):Operation[]{
+ return ir.operations.filter(o=>o.graph==='runtime'&&o.executed&&(o.parent_module_id===null?includeUnscoped:subtree.has(o.parent_module_id))).sort((a,b)=>a.sequence-b.sequence);
 }
 /** Row-major index; null means that the requested coordinate was not captured. */
 export function sampleIndex(shape:number[],coordinates:number[],captured:number):number|null{
