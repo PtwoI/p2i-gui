@@ -15,3 +15,10 @@ test('branch and merge layering is independent of node listing order',()=>{
  assert.ok(positions.get('a').x<positions.get('b').x);assert.equal(positions.get('b').x,positions.get('c').x);
  assert.notEqual(positions.get('b').y,positions.get('c').y);assert.ok(positions.get('d').x>positions.get('b').x);
 });
+test('whole model retains unscoped operations and distinct calls of a shared module',()=>{
+ const op=(id,sequence,module,call)=>({id,sequence,graph:'runtime',executed:true,parent_module_id:module,call_id:call});
+ const ir={operations:[op('shared2',3,'m1','call2'),op('shared1',1,'m1','call1'),op('unscoped',2,null,null)]};
+ const scope=new Set(['m1']);
+ assert.deepEqual(executionOrder(ir,scope).map(o=>o.call_id),['call1','call2']);
+ assert.deepEqual(executionOrder(ir,scope,true).map(o=>o.id),['shared1','unscoped','shared2']);
+});
